@@ -12,6 +12,13 @@ spring:
   flyway:
     enabled: true
     locations: classpath:db/migration
+  cloud:
+    circuitbreaker:
+      resilience4j:
+        enabled: true
+
+ai-service:
+  url: http://localhost:8000
 
 genopasto:
   encryption:
