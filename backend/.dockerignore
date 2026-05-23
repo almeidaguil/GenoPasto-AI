@@ -1,0 +1,7 @@
+target
+**/target
+*.log
+*.tmp
+.git
+.gitignore
+README.md
