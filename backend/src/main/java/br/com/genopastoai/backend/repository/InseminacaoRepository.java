@@ -51,4 +51,12 @@ public interface InseminacaoRepository extends Repository<Inseminacao, Long> {
           and inseminacao.produtor.id = ?#{T(br.com.genopastoai.backend.security.SecurityUtils).getRequiredCurrentProdutorId()}
         """)
     long countByStatusPrenhez(@Param("statusPrenhez") StatusPrenhez statusPrenhez);
+
+    @Query("""
+        select inseminacao
+        from Inseminacao inseminacao
+        where inseminacao.statusPrenhez = :statusPrenhez
+          and inseminacao.produtor.id = ?#{T(br.com.genopastoai.backend.security.SecurityUtils).getRequiredCurrentProdutorId()}
+        """)
+    java.util.List<Inseminacao> findAllByStatusPrenhez(@Param("statusPrenhez") StatusPrenhez statusPrenhez);
 }

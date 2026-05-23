@@ -34,9 +34,12 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.Filter;
+import org.hibernate.annotations.FilterDef;
+import org.hibernate.annotations.ParamDef;
 
 @Entity
 @Table(name = "inseminacao")
+@FilterDef(name = "produtorFilter", parameters = @ParamDef(name = "produtorId", type = Long.class))
 @Filter(name = "produtorFilter", condition = "produtor_id = :produtorId")
 @Data
 @NoArgsConstructor

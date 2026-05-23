@@ -17,7 +17,11 @@
 package br.com.genopastoai.backend.domain;
 
 public enum StatusPrenhez {
-    AGUARDANDO_TOQUE,
-    PRENHEZ_CONFIRMADA,
-    FALHA
+    PENDENTE,
+    CONFIRMADA,
+    NEGADA;
+
+    public static final StatusPrenhez AGUARDANDO_TOQUE = PENDENTE;
+    public static final StatusPrenhez PRENHEZ_CONFIRMADA = CONFIRMADA;
+    public static final StatusPrenhez FALHA = NEGADA;
 }

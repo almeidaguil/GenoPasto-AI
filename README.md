@@ -120,3 +120,27 @@ Este projeto é distribuído sob a licença **GNU General Public License v3.0**.
 - Hackathon: Expoagro Crateús 2026
 - Projeto: GenoPasto AI
 - Objetivo: otimizar inseminação artificial em bovinos, ovinos e caprinos usando genética e IA
+
+## Branch workflow (convencao de merges)
+
+Regras práticas para garantir estabilidade antes de promover código:
+
+- Sempre testar localmente antes de mesclar em `master`.
+- Após concluir uma tarefa/feature, rode os testes/builds; se tudo passar, faça merge na `master`.
+- Depois de validar `master`, você pode mesclar `master` em `develop` (novamente rodando os testes).
+
+Para automatizar esse fluxo, use o script PowerShell `scripts/ci_merge.ps1`:
+
+Exemplo: rodar validação e mesclar a branch `feature/xyz` em `master`:
+
+```powershell
+.\scripts\ci_merge.ps1 -Branch feature/xyz
+```
+
+Exemplo: mesclar em `master` e ainda integrar `develop` após validação:
+
+```powershell
+.\scripts\ci_merge.ps1 -Branch feature/xyz -MergeDevelop
+```
+
+O script executa as validações disponíveis (frontend build, backend tests via `mvnw` ou `mvn`) e aborta o merge se algo falhar. Se o seu ambiente não tiver Maven instalado localmente, inclua o wrapper `mvnw` no `backend` ou instale Maven.
