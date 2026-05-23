@@ -20,6 +20,12 @@ spring:
 ai-service:
   url: http://localhost:8000
 
+security:
+  jwt:
+    secret: changeit-changeit-changeit-changeit-000000000000
+    issuer: genopasto-ai
+    expiration-ms: 3600000
+
 genopasto:
   encryption:
     key: changeit1234567890

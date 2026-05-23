@@ -25,6 +25,8 @@ release.properties
 dependency-reduced-pom.xml
 buildNumber.properties
 .mvn/timing.properties
+.mvn/wrapper/dists/
+**/.mvn/wrapper/dists/
 
 # Gradle
 .gradle/
