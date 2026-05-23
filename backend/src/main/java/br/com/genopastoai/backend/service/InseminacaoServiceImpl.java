@@ -25,12 +25,14 @@ import br.com.genopastoai.backend.dto.response.InseminacaoResponse;
 import br.com.genopastoai.backend.feign.AiFeignClient;
 import br.com.genopastoai.backend.repository.AnimalRepository;
 import br.com.genopastoai.backend.repository.InseminacaoRepository;
+import br.com.genopastoai.backend.security.SecurityUtils;
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import jakarta.transaction.Transactional;
 import java.time.LocalDate;
 import java.time.Period;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -60,8 +62,15 @@ public class InseminacaoServiceImpl implements InseminacaoService {
 
         AiPredictionResponse prediction = fetchAiPrediction(request.getMatrizId(), aiRequest);
 
+        SecurityUtils.getCurrentProdutorId().ifPresent(currentProdutorId -> {
+            if (!currentProdutorId.equals(matriz.getProdutor().getId())) {
+                throw new AccessDeniedException("Acesso negado ao animal de outro produtor.");
+            }
+        });
+
         Inseminacao inseminacao = Inseminacao.builder()
             .matriz(matriz)
+            .produtor(matriz.getProdutor())
             .loteSemen(request.getLoteSemen())
             .reprodutor(request.getReprodutor())
             .dataProcedimento(request.getDataProcedimento())
