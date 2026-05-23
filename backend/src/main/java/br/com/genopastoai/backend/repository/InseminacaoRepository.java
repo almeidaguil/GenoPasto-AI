@@ -17,11 +17,46 @@
 package br.com.genopastoai.backend.repository;
 
 import br.com.genopastoai.backend.domain.Inseminacao;
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
+import br.com.genopastoai.backend.domain.StatusPrenhez;
+import java.util.Optional;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.Repository;
+import org.springframework.data.repository.query.Param;
 
-@Repository
-public interface InseminacaoRepository extends JpaRepository<Inseminacao, Long> {
+@org.springframework.stereotype.Repository
+public interface InseminacaoRepository extends Repository<Inseminacao, Long> {
 
-    long countByMatrizId(Long matrizId);
+    Inseminacao save(Inseminacao inseminacao);
+
+    @Query("""
+        select inseminacao
+        from Inseminacao inseminacao
+        where inseminacao.id = :id
+          and inseminacao.produtor.id = ?#{T(br.com.genopastoai.backend.security.SecurityUtils).getRequiredCurrentProdutorId()}
+        """)
+    Optional<Inseminacao> findById(@Param("id") Long id);
+
+    @Query("""
+        select count(inseminacao)
+        from Inseminacao inseminacao
+        where inseminacao.matriz.id = :matrizId
+          and inseminacao.produtor.id = ?#{T(br.com.genopastoai.backend.security.SecurityUtils).getRequiredCurrentProdutorId()}
+        """)
+    long countByMatrizId(@Param("matrizId") Long matrizId);
+
+    @Query("""
+        select count(inseminacao)
+        from Inseminacao inseminacao
+        where inseminacao.statusPrenhez = :statusPrenhez
+          and inseminacao.produtor.id = ?#{T(br.com.genopastoai.backend.security.SecurityUtils).getRequiredCurrentProdutorId()}
+        """)
+    long countByStatusPrenhez(@Param("statusPrenhez") StatusPrenhez statusPrenhez);
+
+    @Query("""
+        select inseminacao
+        from Inseminacao inseminacao
+        where inseminacao.statusPrenhez = :statusPrenhez
+          and inseminacao.produtor.id = ?#{T(br.com.genopastoai.backend.security.SecurityUtils).getRequiredCurrentProdutorId()}
+        """)
+    java.util.List<Inseminacao> findAllByStatusPrenhez(@Param("statusPrenhez") StatusPrenhez statusPrenhez);
 }

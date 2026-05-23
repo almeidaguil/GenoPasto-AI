@@ -33,9 +33,14 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.Filter;
+import org.hibernate.annotations.FilterDef;
+import org.hibernate.annotations.ParamDef;
 
 @Entity
 @Table(name = "inseminacao")
+@FilterDef(name = "produtorFilter", parameters = @ParamDef(name = "produtorId", type = Long.class))
+@Filter(name = "produtorFilter", condition = "produtor_id = :produtorId")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -50,6 +55,11 @@ public class Inseminacao {
     @ManyToOne
     @JoinColumn(name = "matriz_id", nullable = false)
     private Animal matriz;
+
+    @NotNull
+    @ManyToOne
+    @JoinColumn(name = "produtor_id", nullable = false)
+    private Produtor produtor;
 
     @NotBlank
     @Column(name = "lote_semen", nullable = false)

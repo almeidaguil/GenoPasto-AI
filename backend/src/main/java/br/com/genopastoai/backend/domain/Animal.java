@@ -23,7 +23,9 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.Lob;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -32,9 +34,14 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.Filter;
+import org.hibernate.annotations.FilterDef;
+import org.hibernate.annotations.ParamDef;
 
 @Entity
 @Table(name = "animal")
+@FilterDef(name = "produtorFilter", parameters = @ParamDef(name = "produtorId", type = Long.class))
+@Filter(name = "produtorFilter", condition = "produtor_id = :produtorId")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -44,6 +51,11 @@ public class Animal {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @NotNull
+    @ManyToOne
+    @JoinColumn(name = "produtor_id", nullable = false)
+    private Produtor produtor;
 
     @NotNull
     @Enumerated(EnumType.STRING)

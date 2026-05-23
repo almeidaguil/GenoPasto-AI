@@ -25,6 +25,8 @@ release.properties
 dependency-reduced-pom.xml
 buildNumber.properties
 .mvn/timing.properties
+.mvn/wrapper/dists/
+**/.mvn/wrapper/dists/
 
 # Gradle
 .gradle/
@@ -50,6 +52,7 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 package-lock.json
+!frontend/package-lock.json
 yarn.lock
 pnpm-lock.yaml
 .DS_Store
